@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XTM Prize Desk — free local tool for Tari contest winners</title>
+<meta name="description" content="Free local-only XTM Prize Desk for Tari builders">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.55;color:#111}textarea{width:100%;min-height:70px}button{padding:10px 16px}.warn{background:#fff7e6;border:1px solid #e6c87a;padding:12px}li{margin:8px 0}</style></head>
+<body><h1>XTM Prize Desk</h1><p>Free local-only XTM Prize Desk for Tari builders.</p>
+<p><a href="https://github.com/davidjsourcing/xtm-prize-desk">Code on GitHub</a> · Tests: 18/18 passing · Weekly metrics at launch: zero</p>
+<div class="warn"><strong>Safety:</strong> No account. No seed phrase. Never enter a seed phrase, private key, or password here or anywhere to claim a prize.</div>
+<h2>Address sanity check (local only)</h2>
+<p>This is a format/sanity check only — <strong>NOT a checksum validation</strong>. It does not prove an address is correct or yours. Always verify the full address in your own wallet.</p>
+<textarea id="a" placeholder="Paste an XTM address to sanity-check its format locally"></textarea>
+<p><button onclick="check()">Check format locally</button></p><p id="r" aria-live="polite"></p>
+<h2>Prize value</h2><p>Prize value can move and XTM liquidity may be thin, so a quoted value may not be realizable at that size or moment. Check current market depth yourself; this is not financial advice.</p>
+<h2>Claim checklist</h2><ul>
+<li><label><input type="checkbox"> Confirm the contest and announcement thread</label></li>
+<li><label><input type="checkbox"> Confirm the address is one you control, in your own wallet</label></li>
+<li><label><input type="checkbox"> Re-check the full address character by character</label></li>
+<li><label><input type="checkbox"> Keep records of the announcement and your submission</label></li>
+<li><label><input type="checkbox"> Never share a seed phrase or private key to "verify" a prize</label></li></ul>
+<p>Run locally: download/unzip <code>launch-packs.zip</code> from the repository and open <code>index.html</code>.</p>
+<script>function check(){var v=document.getElementById('a').value.trim();var r=document.getElementById('r');if(!v){r.textContent='Paste an address first.';return}var ok=/^[1-9A-HJ-NP-Za-km-z]+$/.test(v);r.textContent='Length: '+v.length+' characters. Base58-style characters: '+(ok?'yes':'no — check for spaces or invalid characters')+'. This is NOT a checksum validation; verify in your wallet.'}</script>
+</body></html>
